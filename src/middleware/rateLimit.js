@@ -1,4 +1,4 @@
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import {rateLimit, ipKeyGenerator } from 'express-rate-limit';
 
 function rejected(req, res) {
   res.status(429).json({
