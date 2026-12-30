@@ -58,16 +58,24 @@ export function validate(schema) {
       body: req.body ?? {},
       query: req.query ?? {},
     });
+
     if (!parsed.success) {
-      next(new HttpError(400, 'VALIDATION_ERROR', 'Request validation failed', parsed.error.flatten()));
-      return;
+      return next(
+        new HttpError(
+          400,
+          'VALIDATION_ERROR',
+          'Request validation failed',
+          parsed.error.flatten()
+        )
+      );
     }
-    if (parsed.data.body) {
-      req.body = parsed.data.body;
-    }
-    if (parsed.data.query) {
-      req.query = parsed.data.query;
-    }
+
+    // Store validated data separately
+    req.validated = {
+      body: parsed.data.body ?? {},
+      query: parsed.data.query ?? {},
+    };
+
     next();
   };
 }
